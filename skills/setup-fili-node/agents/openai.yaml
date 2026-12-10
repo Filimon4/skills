@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Fili Node Harness"
+  short_description: "Configure Node.js project command guidance"
+policy:
+  allow_implicit_invocation: false
