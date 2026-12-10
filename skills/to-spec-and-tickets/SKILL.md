@@ -1,4 +1,4 @@
-﻿---
+---
 name: to-spec-and-tickets
 description: Turn a conversation into a published spec and an approved set of implementation tickets.
 ---
