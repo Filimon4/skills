@@ -1,6 +1,6 @@
 ---
-name: setup-matt-pocock-skills
-description: "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills."
+name: setup-fili-skills
+description: "Configure this repo for the engineering skills: set up its issue tracker, triage labels, domain docs, and optional company restrictions. Run once before first use of the other engineering skills."
 disable-model-invocation: true
 ---
 
@@ -11,6 +11,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 - **Issue tracker**: where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Triage labels**: the strings used for the five canonical triage roles
 - **Domain docs**: where `GLOSSARY.md` and ADRs live, and the consumer rules for reading them
+- **Company restrictions**: optional rules for company repositories in the root agent guidance
 
 This is a prompt-driven skill, not a deterministic script. Explore, present what you found, confirm with the user, then write.
 
@@ -64,11 +65,23 @@ The defaults are the five canonical roles, each label string equal to its name: 
 
 Offer **multi-context** (a root `GLOSSARY-MAP.md` pointing to per-context `GLOSSARY.md` files) only when exploration found several bounded contexts. Then confirm which layout they want.
 
+**Section D: Company restrictions.** Ask whether this is a company repository. If not, omit the company restrictions and use the existing file-selection rules in step 4.
+
+Ask which exact branch names to protect, recommending `main`, `master`, and `test`; allow the user to add or remove names. Ask for any additional company-specific policies. Prepare the following restrictions, using the chosen branch names and additional policies:
+
+- Work on a feature branch. Never commit or push directly to a protected branch, even if asked; changing this restriction is a separate decision.
+- Do not put credentials, personal data, or confidential company information into commits, issue trackers, external AI tools, or public services without explicit authorization.
+- Obtain explicit approval before changing production systems, deployment settings, company-wide configuration, or shared infrastructure.
+- Obtain explicit approval before sending messages, creating external tickets, publishing documentation, or inviting people. Preparing drafts is allowed.
+- Follow the project's dependency and license policies when adding dependencies; obtain explicit approval before changing the project's license.
+- Obtain explicit approval before deleting shared branches or company data, or rewriting published Git history.
+
 ### 3. Confirm and edit
 
 Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
+- For a company repository, the company restrictions to add directly to the selected root guidance file
 - The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, and `docs/agents/triage-labels.md` (the last only when `triage` is installed)
 
 Let them edit before writing.
@@ -82,6 +95,8 @@ Let them edit before writing.
 - If neither exists, ask the user which one to create; don't pick for them.
 
 Never create `AGENTS.md` when `CLAUDE.md` already exists (or vice versa); always edit the one that's already there.
+
+For a company repository, add the confirmed restrictions directly to the selected file under a `## Company restrictions` heading. Update an existing section in place and preserve surrounding content. For a non-company repository, do not add company restrictions.
 
 If an `## Agent skills` block already exists in the chosen file, update its contents in-place rather than appending a duplicate. Don't overwrite user edits to the surrounding sections.
 
