@@ -1,0 +1,5 @@
+interface:
+  display_name: "Git commit"
+  short_description: "Commit changes"
+policy:
+  allow_implicit_invocation: true
