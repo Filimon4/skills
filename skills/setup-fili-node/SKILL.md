@@ -6,17 +6,17 @@ disable-model-invocation: true
 
 # Set Up Node.js Harness
 
-Configure project instructions so agents discover and use existing commands for tests, linting, builds, and other checks.
+Configure project instructions so agents can quickly find and run the project's existing checks.
 
 1. Require a root `package.json`. If it is missing, report that and stop.
-2. Inspect the root `package.json`, lockfiles, workspace structure, and existing agent instructions. Identify available scripts and the package manager; if its configuration is missing or conflicting, report the ambiguity and do not guess.
-3. Update the root `AGENTS.md` by default, or a more specific `AGENTS.md` when the existing project structure calls for it. Preserve unrelated instructions and change only gaps or conflicts; avoid duplicating existing guidance. Do not copy a list of scripts that can become stale.
-4. Adapt the following guidance to the project, then verify it against the project structure and summarize changes and any missing or ambiguous configuration.
+2. Inspect the root `package.json`, lockfiles, workspace structure, relevant package manifests, project documentation, and existing agent instructions. Identify the package manager, useful check scripts, and how to run checks for a specific workspace or test. Establish command syntax from project evidence or command help; run checks only when appropriate. If configuration or syntax is ambiguous, report it rather than guessing.
+3. Update the root `AGENTS.md` by default, or a more specific `AGENTS.md` when the existing project structure calls for it. Preserve unrelated instructions, change only gaps or conflicts, and avoid duplicating existing guidance.
+4. Write concise, project-specific command guidance based on the findings:
+   - Name the package manager and provide verified commands for relevant checks, such as tests, linting, type checking, and builds.
+   - For workspaces, give root commands and the pattern for running a check in one package. Include meaningful package-specific exceptions. Give a targeted-test command or pattern when its syntax is established.
+   - Point to the relevant `package.json` files as the source of truth for other scripts and for checking commands that are missing or fail. Avoid an exhaustive list of scripts.
+   - Include the rule below. Omit unsupported commands and summarize any missing or ambiguous configuration.
 
 ## Project Commands
-
-Before running checks, inspect the relevant `package.json` scripts and identify the package manager from `packageManager` and lockfiles. Use existing scripts through that manager; if its configuration is ambiguous, report it rather than guessing. If no suitable script exists, report that and choose verification based on the project configuration.
-
-When targeting a specific test, check how the script and package manager pass arguments. In a monorepo, inspect both the affected package's and root `package.json`, and use workspace commands or filters where appropriate.
 
 Use a suitable script instead of invoking `node_modules/.bin` directly. Do not create or change project scripts unless requested or necessary for the task.
