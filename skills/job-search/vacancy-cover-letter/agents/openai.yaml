@@ -1,0 +1,5 @@
+interface:
+  display_name: "Vacancy cover letter"
+  short_description: "Cover letter for vacancy"
+policy:
+  allow_implicit_invocation: false
