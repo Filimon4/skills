@@ -9,11 +9,11 @@ Write a first-person cover letter ready to paste into a job application. Preserv
 
 ## 1. Read the inputs
 
-- **Resume.** Read the latest version supplied by the user. If it is a file, extract its text with an available tool. Use the resume and facts the user has explicitly confirmed as evidence about their experience.
+- **Resume.** Read the latest version supplied by the user or, if none is supplied, use the bundled [resume](templates/resume.pdf). If it is a file, extract its text with an available tool. Use the resume and facts the user has explicitly confirmed as evidence about their experience.
 - **Job posting.** Read the responsibilities, requirements, and application instructions. If a link is supplied, open it. If the description is inaccessible and the user has supplied no copy, ask them to paste it.
 - **Template.** Use the template the user supplied or selected. Otherwise, choose the corresponding file below based on the requested language or, if unspecified, the language of the job posting. Resolve the links relative to this skill's directory. If the selected file is missing, ask the user to attach or paste the template.
-  - [English cover-letter template](templates/cover-letter.en.md)
-  - [Russian cover-letter template](templates/cover-letter.ru.md)
+  - [English cover-letter template](templates/cover-letter.en.txt)
+  - [Russian cover-letter template](templates/cover-letter.ru.txt)
 - If evidence is missing for the main experience example, ask for the relevant resume excerpt or a concrete example. Reuse material already supplied.
 
 ## 2. Match the vacancy to verified experience
