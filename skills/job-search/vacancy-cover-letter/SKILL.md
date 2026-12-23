@@ -1,19 +1,25 @@
 ---
 name: vacancy-cover-letter
-description: Write a tailored cover letter by filling the user's template with evidence from their latest resume and a specific job posting. Accepts resumes and templates as files or pasted text, and job postings as links, files, or pasted text.
+description: Write a tailored cover letter by filling the user's TXT template with evidence from their latest PDF resume and a specific job posting. Check for missing template files and help the user add them. Accepts job postings as links, files, or pasted text.
 ---
 
 # Cover Letter From a Template
 
 Write a first-person cover letter ready to paste into a job application. Preserve the selected template's structure, tone, and signature. Tailor the fields marked for each vacancy.
 
-## 1. Read the inputs
+## 1. Check the template files and read the inputs
 
-- **Resume.** Read the latest version supplied by the user or, if none is supplied, use the bundled [resume](templates/resume.pdf). If it is a file, extract its text with an available tool. Use the resume and facts the user has explicitly confirmed as evidence about their experience.
-- **Job posting.** Read the responsibilities, requirements, and application instructions. If a link is supplied, open it. If the description is inaccessible and the user has supplied no copy, ask them to paste it.
-- **Template.** Use the template the user supplied or selected. Otherwise, choose the corresponding file below based on the requested language or, if unspecified, the language of the job posting. Resolve the links relative to this skill's directory. If the selected file is missing, ask the user to attach or paste the template.
+- **Check on every invocation.** Resolve the `templates/` directory relative to the active `SKILL.md`. Check that the directory exists and that the required files are present, nonempty, and readable:
+  - [Resume](templates/resume.pdf) (PDF)
   - [English cover-letter template](templates/cover-letter.en.txt)
   - [Russian cover-letter template](templates/cover-letter.ru.txt)
+- **Missing files.** If the directory or any required file is missing, empty, or unreadable, tell the user which files need to be added or replaced. Give them the absolute path to the active skill's `templates/` directory and offer both ways to add them:
+  - The user can create the directory if necessary and place the files there themselves.
+  - The user can attach a PDF resume and TXT cover-letter templates, or provide the text of a cover-letter template for the assistant to save as a UTF-8 `.txt` file. When the user asks the assistant to add files, create the directory if necessary and save them under the filenames above. Ask for a PDF if the resume is supplied in another format. If write access is unavailable, tell the user and give them the destination path.
+- Use the active skill's template directory. Do not silently substitute files from another installation or repository. Recheck the required files after they are added and request any that are still missing. Wait for the required files before drafting a letter.
+- **Resume.** Extract the PDF text with an available tool. Use the resume and facts the user has explicitly confirmed as evidence about their experience. If the user supplies a newer PDF resume, use it and offer to replace the saved version.
+- **Job posting.** Read the responsibilities, requirements, and application instructions. If a link is supplied, open it. If the description is inaccessible and the user has supplied no copy, ask them to paste it.
+- **Template.** Use the TXT template selected by the user. Otherwise, choose the corresponding file above based on the requested language or, if unspecified, the language of the job posting. If the user supplies an updated template, use it and offer to replace the saved version.
 - If evidence is missing for the main experience example, ask for the relevant resume excerpt or a concrete example. Reuse material already supplied.
 
 ## 2. Match the vacancy to verified experience
