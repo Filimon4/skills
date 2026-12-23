@@ -1,0 +1,10 @@
+I’m Efim, a Fullstack Developer with 4+ years of commercial experience in Node.js.
+
+In my previous work, I {{experience_example}}. For this role, my most relevant technologies are {{relevant_technologies}}. {{optional_second_example}}
+
+I have experience collaborating with distributed, cross-functional teams. I’d be happy to discuss how my experience could support {{team_goal}}.
+
+Best regards, Efim
+Telegram (preferred): @efimfimo
+Email: ef.rykov@mail.ru
+Phone: +7 901 449 74 12
