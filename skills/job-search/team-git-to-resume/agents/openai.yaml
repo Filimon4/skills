@@ -1,0 +1,3 @@
+﻿interface:
+  display_name: "Team Git to Resume"
+  short_description: "Пункты для резюме — вклад команды по коммитам всех авторов"
