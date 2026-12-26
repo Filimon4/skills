@@ -1,0 +1,3 @@
+interface:
+  display_name: "Work summary"
+  short_description: "Summarize Git contributions by project for a resume"
