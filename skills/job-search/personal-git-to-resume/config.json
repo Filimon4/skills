@@ -2,5 +2,6 @@
   "email": "",
   "timezone": "",
   "outputDir": "work-summary",
+  "excludeDirs": ["team-work-summary"],
   "periodDays": 7
 }

@@ -1,5 +1,6 @@
 {
   "timezone": "",
   "outputDir": "team-work-summary",
+  "excludeDirs": ["work-summary"],
   "periodDays": 30
 }
